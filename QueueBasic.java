@@ -1,62 +1,68 @@
-import java.util.*;
 
 public class QueueBasic {
 
-    static class Queue{
-        static int arr[];
-        static int size;
-        static int rear;
-        Queue(int n){
-            arr=new int[n];
-            size=n;
-            rear=-1;
+    static class Node{
+        int data;
+        Node next;
+        Node(int data){
+            this.data=data;
+            this.next=null;
         }
+    }
+    static class Queue{
+         static Node  head=null;
+         static Node tail=null;
+
         //isEmpty
         public static boolean isEmpty(){
-            return rear==-1;
+            return head==null && tail==null;
         }
         //add
         public static void add(int data){
-            if(rear==size-1){
-                System.out.println("Queue is full");
+            Node newNode=new Node(data);
+            if(head==null){
+                head=tail=newNode;
                 return;
             }
-            rear=rear+1;
-            arr[rear]=data;
+            tail.next=newNode;
+            tail=newNode;
+
+
         }
         //remove
         public static int remove(){
+          if(isEmpty()){
+             System.out.println("Queue is empty");
+             return -1;
+            }
+            int front=head.data;
+            // single element
+            if(tail==head){
+                tail=head=null;
+            }
+            else{
+                head=head.next;
+            }
+            return front;
+        }
+        
+        //peek 
+        public static int peek(){
             if(isEmpty()){
                 System.out.println("Queue is empty");
                 return -1;
             }
-            int front=arr[0];
-            for(int i=0;i<rear;i++){
-                arr[i]=arr[i+1];
-            }
-            rear=rear-1;
-            return front;
+            return head.data;
         }
-        //peek
-        public static int peek(){
-            if(isEmpty()){
-                System.out.println("Queue is empty");
-                return -1;    
-            }
-            return arr[0];  
-        }
-    }    
-    public static void main(String[] args){
-        Queue q = new Queue(5);
+    }
+    public static void main(String[] args) {
+        Queue q= new Queue();
         q.add(1);
         q.add(2);
         q.add(3);
-        while (!q.isEmpty()) {
+        while(!q.isEmpty()){
             System.out.println(q.peek());
             q.remove();
-            
         }
-        
-        
     }
 }
